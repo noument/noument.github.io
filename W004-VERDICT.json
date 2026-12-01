@@ -1,13 +1,13 @@
 {
   "schema": "pol033.w004.verdict.v1",
-  "tree_sha256": "31d0164dd3a89edb6ca93ac827fc33faecdfc99910ab07b24f458f9373f04cae",
+  "tree_sha256": "fdb4683c36ddd50525235ab5ea5bb6341630605dc810ed50c196d9da803bc154",
   "verdict": "pass",
   "watch": {
     "id": "W004",
-    "event_id": "W004:20261201T123842.063916Z",
+    "event_id": "W004:20261201T142456.887570Z",
     "result": "pass",
     "probe": "assurance probe failure_transparency.py: PASS"
   },
-  "issued_at": "2026-12-01T12:38:42.121119+00:00",
+  "issued_at": "2026-12-01T14:24:56.938480+00:00",
   "issued_by": "noument (W004 owner) via publish.w004.verdict \u2014 never hand-authored"
 }
