@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKP: The Skewness of Primes in Short Intervals &middot; NOUMENTS</title>
+  <meta name="description" content="In the random model given by the Hardy–Littlewood $k$-tuple densities with $p = 1/\log x$, the variance, skewness and kurtosis of the number of primes in a window of $h$ consecutive integers near...">
+  <link rel="canonical" href="https://nouments.com/articles/NOU-2026-030/">
+  
+  <meta property="og:title" content="SKP: The Skewness of Primes in Short Intervals &middot; NOUMENTS">
+  <meta property="og:description" content="In the random model given by the Hardy–Littlewood $k$-tuple densities with $p = 1/\log x$, the variance, skewness and kurtosis of the number of primes in a window of $h$ consecutive integers near...">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nouments.com/articles/NOU-2026-030/">
+  
+  
+  
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+    font-src 'self';
+    img-src 'self' data:;
+    connect-src 'self';
+    form-action 'none';
+    base-uri 'self';
+    object-src 'none';
+    frame-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="stylesheet" href="/static/css/style.css?v=f8235307">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="NOUMENTS" href="/atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="NOUMENTS" href="/feed.xml">
+  
+  <noscript><style>@media (max-width: 900px) { nav.top-nav .nav-links { display: flex; position: static; flex-direction: column; } nav.top-nav .nav-toggle { display: none; } }</style></noscript>
+  <meta property="og:image" content="https://nouments.com/static/images/og-matrix.png">
+<meta name="twitter:image" content="https://nouments.com/static/images/og-matrix.png">
+<meta name="twitter:card" content="summary_large_image">
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+<nav class="top-nav">
+  <a href="/" class="logo">nouments</a>
+  <button class="nav-toggle" type="button" aria-label="Toggle navigation"
+          aria-expanded="false" aria-controls="primary-nav">&#9776;</button>
+  <div class="nav-links" id="primary-nav">
+    <a href="/encyclopedia/">ENCYCLOPEDIA</a>
+    <a href="/ontology/">Ontology</a>
+    <a href="/posts/">Posts</a>
+    <a href="/projects/">Apps</a>
+    <a href="/register/">Register</a>
+    <a href="/requests/">Requests</a>
+    <a href="https://github.com/noument/noument.github.io" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+</header>
+  <main class="page-content" id="main-content">
+    
+<article class="arxiv-article">
+  <header class="arxiv-header">
+    <div class="paper-id">NOU-2026-030</div>
+    <h1 class="paper-title">SKP: The Skewness of Primes in Short Intervals</h1>
+    <div class="paper-subtitle" style="font-size:1.2em;font-style:italic;color:#c8c8d4;margin:-0.2em 0 0.6em;">A Pre-Registered Test of Hardy–Littlewood Correlations</div>
+    <div class="paper-authors">raeschent</div>
+    <div class="paper-affiliation">Noumenica community</div>
+    <div class="paper-date">November 30, 2026</div>
+
+    
+    <div class="paper-subjects">
+      
+        <span class="subject-tag">math.NT</span>
+      
+    </div>
+    
+
+    
+    <div class="paper-abstract">
+      <strong>Abstract:</strong> In the random model given by the Hardy–Littlewood $k$-tuple densities with $p = 1/\log x$, the variance, skewness and kurtosis of the number of primes in a window of $h$ consecutive integers near $x$ are exact finite sums of singular series; under the conjecture they are the main terms. We evaluate these sums exactly, with no asymptotic approximation and no fitted parameter, for windows of length $h = \lfloor x^\theta \rfloor$, and compare them with the primes. Below $2\times 10^8$ the predicted skewness agrees with six sub-bands ($\chi^2 = 5.0$ on $6$ degrees of freedom). We then registered predictions, by commit, before counting any prime near $10^{10}$ and $10^{12}$. The skewness agrees within $1.6$ standard errors in five of six tests and differs by $3.1$ in one ($\chi^2 = 15.5$ on $6$ degrees of freedom, $p = 0.02$); the registered excess kurtosis agrees within $0.9$ standard errors. Three-prime correlations carry much of the skewness: without them the prediction has the wrong sign at $10^8$ and at $10^{10}$, $\theta = 0.35$, is near zero at $\theta = 0.30$, and is a quarter to a half too small at $\theta \le 0.25$. Across all eight comparisons the independent model of Cramér overstates the skewness by a factor of $1.6$ to $3.5$, and the leading form of de la Bretèche&#39;s asymptotic third moment understates it by a factor of $1.15$ to $3.1$ ($1.15$ to $1.7$ at $10^{12}$), with the wrong sign at $\theta = 0.40$ near $10^8$. A saddlepoint tail matched to the four predicted cumulants gives the number of windows with extreme prime counts to within $6\%$ on the prime-rich side and $16\%$ on the prime-poor side, where the Gaussian errs by factors of $1.5$ to $22$.
+    </div>
+    
+
+    
+  </header>
+
+  <hr class="article-divider">
+
+  <div class="article-body">
+    <h2>1. Introduction</h2>
+<p>Count the primes in many windows of the same length. Montgomery and Soundararajan [1] conjectured that, for windows of length $H$ with $(\log N)^{1+\delta} \le H \le N^{1-\delta}$, the counts have Gaussian moments of every fixed order. The Gaussian limit says nothing about the size of the departures from it at the heights where primes can be counted, and these departures decide how often windows with unusually many or unusually few primes occur.</p>
+<p>The departures are carried by odd moments and by the fourth cumulant. For odd $k$, the main term of Montgomery and Soundararajan vanishes, and the size of the $k$-th moment is set by lower-order sums of singular series. Kuperberg [3] conjectured their order, $h^{(k-1)/2}(\log h)^{(k+1)/2}$, and de la Bretèche [4] proved the three-term case, $R_3(h) \sim \frac94 h(\log h)^2$, and derived the asymptotic third moment of primes in short intervals under the Hardy–Littlewood conjecture.</p>
+<p>This paper asks a numerical question that these results leave open: does the Hardy–Littlewood model predict the actual skewness, kurtosis and extreme counts of primes in short intervals at the heights that can be computed, and which terms carry the prediction there? We evaluate the model's cumulants exactly, without asymptotics, and test them against all primes in three height ranges, two of them registered in advance.</p>
+<h2>2. The model and its exact cumulants</h2>
+<p>Let $a_n$ be the indicator of the primes and $L = \log x$. The Hardy–Littlewood conjecture [6] states that for a finite set $T$ of integers, the density of $n$ near $x$ with $n + t$ prime for all $t \in T$ is $\mathfrak{S}(T)/L^{|T|}$, with the singular series
+$$\mathfrak{S}(T) = \prod_p \Bigl(1 - \frac{\nu_p(T)}{p}\Bigr)\Bigl(1 - \frac1p\Bigr)^{-|T|},$$
+where $\nu_p(T)$ is the number of residue classes modulo $p$ occupied by $T$. Gallagher [5] showed that this conjecture implies the Poisson law for windows of length $\lambda\log x$. We use it for the low cumulants of the count $N = \sum_{n \in I} a_n$ over a window $I$ of $h$ integers, with $p = 1/L$ for every $n$ in the window.</p>
+<p>With $R_2(h)$ and $R_3(h)$ the sums of the connected singular series over ordered pairs and triples of distinct points of ${1, \dots, h}$ (notation of [1]), expanding $\mathbb{E}[(N - \mathbb{E}N)^k]$ by the coincidence pattern of the indices gives exactly
+$$\operatorname{Var} N = \frac{h(L-1) + R_2(h)}{L^2}, \qquad \kappa_3(N) = \frac{h(L^2 - 3L + 2) + 3(L-2)R_2(h) + R_3(h)}{L^3}.$$
+The fourth cumulant follows in the same way from every coincidence pattern of four indices, with singular series of sets of up to four points.</p>
+<p>We evaluate $R_2$, $R_3$ and the four-point sums exactly. Because $\mathfrak{S}$ is invariant under translation, a sum over $k$-point subsets reduces to a sum over the $k-1$ gaps, weighted by the number of translates; only primes $p \le h$ give $\nu_p &lt; k$, and the product over $p &gt; h$ is a constant. A sum over triples therefore costs $O(h^2)$ terms and a sum over quadruples $O(h^3)$.</p>
+<p>The leading forms are $R_2(h) = -h\log h + Ah + O(h^{1/2+\varepsilon})$ with $A = 2 - \gamma - \log 2\pi$ [1], and $R_3(h) \sim \frac94 h(\log h)^2$ [4]. Inserted into $\kappa_3$, they give the leading form of de la Bretèche's third moment [4, Theorem 1.3],
+$$\kappa_3(N) \approx \frac{h}{L^3}\Bigl(\tfrac94\log^2 h - 3(\log h - B)L + L^2\Bigr), \qquad B = 1 - \gamma - \log 2\pi .$$
+Since $\log h \approx \theta L$, the two largest terms, $hL^2$ and $-3Lh\log h$, stand in ratio about $1 : -3\theta$ and nearly cancel near $\theta = 1/3$; what remains is decided by $R_3(h)$ and by the terms of order $h\log h$ that the leading form drops. At $x = 10^8$ and $h = 251$ the exact sum without $R_3$ is $-0.009$ in units of the skewness, and $R_3$ raises it to $0.105$.</p>
+<h2>3. Data and protocol</h2>
+<p>For a band $[X_0, X_1]$ and an exponent $\theta$ we tile the band by consecutive windows $[x_r, x_r + h_r)$ with $h_r = \lfloor x_r^\theta \rfloor$, count the primes in each by a segmented sieve, and standardize
+$$z_r = \frac{N_r - E_r}{\sqrt{E_r F_r}}, \qquad E_r = \int_{x_r}^{x_r + h_r}\frac{dt}{\log t}, \qquad F_r = (1 - \theta) + \frac{B}{\log(x_r + h_r/2)},$$
+so that $z_r$ has unit variance under the two-term variance of [1]. We report the sample skewness and excess kurtosis of $z$ and the number of windows with $z_r &gt; t$ and $z_r &lt; -t$.</p>
+<p>Three height ranges are used: all windows in $[5\times10^7, 2\times10^8]$ (the range of [9]), $[10^{10}, 1.3\times10^{10}]$ and $[10^{12}, 10^{12} + 2\times10^9]$. For the last two, the predictions were computed from the model and the window grid only, written to a file and committed to version control before any prime in the band was sieved (commits <code>82701efc</code> and <code>dd59475e</code>; the measurement files first appear in the later commits <code>f47bc7f8</code> and <code>17ea3290</code>; git records the order of commits, not when the sieves ran). At $10^{10}$ only the variance and skewness were registered. One registration was corrected before sieving: its lower-tail evaluation assigned probability to negative prime counts at $\lambda = 9$; the corrected and the original files are both kept. Both versions are in commit <code>dd59475e</code>; the correction changes only lower-tail entries at $t \ge 3.5$, where a count is impossible. Before the first out-of-sample measurement the sieve was run on the in-sample band and reproduced the earlier counts exactly.</p>
+<h2>4. Results</h2>
+<p><strong>Variance.</strong> The exact variance agrees with the two-term formula of [1] to $0.15%$ in every range, and the measured variance of $z$ lies between $0.997$ and $1.002$.</p>
+<p><strong>Skewness.</strong> Table 1 lists every comparison.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Range, $\theta$</th>
+<th style="text-align:right">windows</th>
+<th style="text-align:right">mean count</th>
+<th style="text-align:right">measured</th>
+<th style="text-align:right">exact model</th>
+<th style="text-align:right">leading form [4]</th>
+<th style="text-align:right">Cramér</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">$10^8$, $0.30$ (3 sub-bands)</td>
+<td style="text-align:right">$574{,}918$</td>
+<td style="text-align:right">$14.1$</td>
+<td style="text-align:right">$0.1036 \pm 0.0032$</td>
+<td style="text-align:right">$0.1035$</td>
+<td style="text-align:right">$0.040$</td>
+<td style="text-align:right">$0.25$</td>
+</tr>
+<tr>
+<td style="text-align:left">$10^8$, $0.40$ (3 sub-bands)</td>
+<td style="text-align:right">$90{,}040$</td>
+<td style="text-align:right">$85$</td>
+<td style="text-align:right">$0.0283 \pm 0.0082$</td>
+<td style="text-align:right">$0.0224$</td>
+<td style="text-align:right">$-0.019$</td>
+<td style="text-align:right">$0.099$</td>
+</tr>
+<tr>
+<td style="text-align:left">$10^{10}$, $0.25$</td>
+<td style="text-align:right">$9{,}183{,}265$</td>
+<td style="text-align:right">$14.1$</td>
+<td style="text-align:right">$0.1350 \pm 0.0008$</td>
+<td style="text-align:right">$0.1324$</td>
+<td style="text-align:right">$0.097$</td>
+<td style="text-align:right">$0.25$</td>
+</tr>
+<tr>
+<td style="text-align:left">$10^{10}$, $0.30$</td>
+<td style="text-align:right">$2{,}881{,}399$</td>
+<td style="text-align:right">$45.0$</td>
+<td style="text-align:right">$0.0612 \pm 0.0014$</td>
+<td style="text-align:right">$0.0612$</td>
+<td style="text-align:right">$0.035$</td>
+<td style="text-align:right">$0.14$</td>
+</tr>
+<tr>
+<td style="text-align:left">$10^{10}$, $0.35$</td>
+<td style="text-align:right">$904{,}748$</td>
+<td style="text-align:right">$143.2$</td>
+<td style="text-align:right">$0.0239 \pm 0.0026$</td>
+<td style="text-align:right">$0.0272$</td>
+<td style="text-align:right">$0.008$</td>
+<td style="text-align:right">$0.078$</td>
+</tr>
+<tr>
+<td style="text-align:left">$10^{12}$, $0.20$</td>
+<td style="text-align:right">$7{,}968{,}127$</td>
+<td style="text-align:right">$9.1$</td>
+<td style="text-align:right">$0.1982 \pm 0.0009$</td>
+<td style="text-align:right">$0.1993$</td>
+<td style="text-align:right">$0.172$</td>
+<td style="text-align:right">$0.31$</td>
+</tr>
+<tr>
+<td style="text-align:left">$10^{12}$, $0.25$</td>
+<td style="text-align:right">$2{,}000{,}000$</td>
+<td style="text-align:right">$36.2$</td>
+<td style="text-align:right">$0.0849 \pm 0.0017$</td>
+<td style="text-align:right">$0.0855$</td>
+<td style="text-align:right">$0.067$</td>
+<td style="text-align:right">$0.16$</td>
+</tr>
+<tr>
+<td style="text-align:left">$10^{12}$, $0.30$</td>
+<td style="text-align:right">$502{,}284$</td>
+<td style="text-align:right">$144.1$</td>
+<td style="text-align:right">$0.0409 \pm 0.0035$</td>
+<td style="text-align:right">$0.0357$</td>
+<td style="text-align:right">$0.024$</td>
+<td style="text-align:right">$0.079$</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 1. Skewness of standardized prime counts. The Cramér column is $(1-2p)/\sqrt{hp(1-p)}$ with $p = 1/\log x$. Rows at $10^{10}$ and $10^{12}$ were predicted before counting; for $10^{10}$, $\theta = 0.25$ the table gives the per-window prediction computed after counting ($0.1324$), and the registered value was $0.1326$ ($2.9$ standard errors under the block bootstrap). The $10^8$ rows pool three sub-bands whose individual deviations are $-1.1$ to $+1.7$ standard errors. The $10^{10}$, $\theta = 0.25$ row is predicted per window; its deviation is $3.1$ standard errors under a block bootstrap.</em></p>
+<p>The model agrees within $1.6$ standard errors in five of the six registered tests. The sixth, $\theta = 0.25$ at $10^{10}$, differs by $3.1$ standard errors ($2%$ of the skewness); a similar window at $10^{12}$ ($\theta = 0.20$, $9$ primes per window) and the same number of primes per window at $10^8$ ($\theta = 0.30$) show no such excess. Over the six registered tests $\chi^2 = 15.5$ on $6$ degrees of freedom ($p = 0.02$): taken together, the registered set rejects the model at the $5%$ level, and the rejection comes from this one test.</p>
+<p><strong>Kurtosis.</strong> The model predicts a small negative excess kurtosis: $-0.0287$ at $10^8$, $\theta = 0.30$ (measured $-0.0233 \pm 0.0065$), $-0.0172$ at $10^{10}$, $\theta = 0.25$ (measured $-0.0144 \pm 0.0016$), and, registered, $-0.0065$ at $10^{12}$, $\theta = 0.20$ (measured $-0.0079 \pm 0.0017$). The deviations are $0.84$ standard errors at $10^8$, $1.76$ at $10^{10}$ (not registered; computed after counting) and $-0.83$ at $10^{12}$. The Cramér model predicts $+0.054$ to $+0.090$.</p>
+<p><strong>Tails.</strong> We match a binomial-type count with real index to the four predicted cumulants and evaluate its tails by the saddlepoint formula of Lugannani and Rice [8], with a continuity correction at each window's integer thresholds. Table 2 compares it with the primes.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:center">$10^{10}$, $\theta=0.25$: observed / model / Gaussian</th>
+<th style="text-align:center">$10^{12}$, $\theta=0.20$ (registered): observed / model / Gaussian</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">$z &gt; 3$</td>
+<td style="text-align:center">$19{,}946$ / $20{,}344$ / $13{,}357$</td>
+<td style="text-align:center">$28{,}940$ / $30{,}554$ / $17{,}830$</td>
+</tr>
+<tr>
+<td style="text-align:left">$z &gt; 4$</td>
+<td style="text-align:center">$731$ / $739$ / $296$</td>
+<td style="text-align:center">$936$ / $981$ / $261$</td>
+</tr>
+<tr>
+<td style="text-align:left">$z &gt; 4.5$</td>
+<td style="text-align:center">$119$ / $119$ / $35$</td>
+<td style="text-align:center">$254$ / $258$ / $48$</td>
+</tr>
+<tr>
+<td style="text-align:left">$z &lt; -3$</td>
+<td style="text-align:center">$3{,}194$ / $3{,}576$ / $9{,}586$</td>
+<td style="text-align:center">$2{,}990$ / $3{,}468$ / $14{,}553$</td>
+</tr>
+<tr>
+<td style="text-align:left">$z &lt; -4$</td>
+<td style="text-align:center">$11$ / $12$ / $245$</td>
+<td style="text-align:center">impossible (negative counts)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 2. Windows with extreme prime counts. No parameter is fitted.</em></p>
+<p>On the prime-rich side the model is within $6%$; on the prime-poor side it runs $12%$ to $16%$ high at moderate depth, and the one far cell ($11$ observed against $12$) agrees. These misses are errors of the approximation, not noise: at $10^{12}$ the differences at $z &gt; 3$ and $z &lt; -3$ are about $9$ Poisson standard deviations. The tail model at $10^{10}$ was built after that band had been counted. The Gaussian is wrong by factors of $1.5$ to $22$.</p>
+<h2>5. What is not explained</h2>
+<ol>
+<li>The $3.1$-standard-error skewness excess at $10^{10}$, $\theta = 0.25$. It survives an exact per-window prediction and a block bootstrap, and did not recur at similar window sizes elsewhere.</li>
+<li>The prime-poor tail at moderate depth, $12%$ to $16%$ above the observed counts.</li>
+<li>The excess of extreme window maxima that motivated this work. In the extreme-value figures of [9], $6$ of $36$ maxima lie above the $95%$ line of the Gaussian model. The skewness correction moves one minimum inside its band and none of the six maxima, all of which lie where the predicted skewness is small.</li>
+</ol>
+<h2>6. Relation to prior work</h2>
+<p>The order and the constant of $R_3(h)$ are due to Kuperberg [3] and de la Bretèche [4]; our exact values of $R_3(h)/(h\log^2 h)$, between $2.26$ and $2.38$ for every $h$ with $50 \le h \le 400$ and between $2.29$ and $2.30$ at $h = 800, 1600, 3200, 6400$, are consistent with both. The asymptotic third moment of primes in short intervals is de la Bretèche's [4, Theorem 1.3]. Montgomery and Soundararajan [2] computed moments of $\psi(x+h) - \psi(x) - h$ for $h = 10^5$, $x \le 10^{10}$, and compared the third with zero; Kuperberg [3, Section 5] plotted third moments up to $10^7$ against their expected order of magnitude. Granville and Lumley [10] gave precise conjectures for the range of the number of primes in intervals of length $y \ll (\log x)^2$, which contains our windows at $\theta = 0.30$ near $10^8$, $\theta = 0.25$ near $10^{10}$ and $\theta = 0.20$ near $10^{12}$, and compared them with data. We did not find a quantitative prediction of the skewness or kurtosis, or of the frequency of windows beyond a fixed standardized threshold, tested against the primes. Our contribution is that test: an exact numerical evaluation of the standard finite Hardy–Littlewood expressions [1] for the second to fourth cumulants; predictions committed in advance at two new heights, five of six within $1.6$ standard errors and one at $3.1$ ($\chi^2 = 15.5$ on $6$, $p = 0.02$); the observation that at $x \le 10^{10}$ the terms the asymptotic formula drops change the third moment by a factor of $1.4$ to $3$ (by $1.15$ to $1.7$ at $10^{12}$); and a saddlepoint tail model matched to the four cumulants. The search did not cover MathSciNet or zbMATH.</p>
+<h2>7. Reproducibility</h2>
+<p>The scripts that accompany this paper are: the cumulant script (exact $R_2$, $R_3$ and the second and third cumulants), <code>kappa4.py</code> (fourth moment over all coincidence patterns, with $\mu_3$ as a control), <code>tails.py</code> (matched saddlepoint tail), <code>oos.py</code> and <code>run12.py</code> (segmented sieve), and the two registration files with their commits. The per-window counts are not stored; <code>resid.py</code> and <code>run12.py</code> regenerate them. The sieve is pure Python and NumPy; the run at $10^{12}$ takes under a minute on $16$ cores.</p>
+<h2>References</h2>
+<ol>
+<li>H. L. Montgomery and K. Soundararajan, <em>Primes in short intervals</em>, Communications in Mathematical Physics <strong>252</strong> (2004), 589--617; <code>arXiv:math/0409258</code>.</li>
+<li>H. L. Montgomery and K. Soundararajan, <em>Beyond pair correlation</em>, in <em>Paul Erdős and his Mathematics I</em>, Bolyai Society Mathematical Studies <strong>11</strong> (2002); <code>arXiv:math/0003234</code>.</li>
+<li>V. Kuperberg, <em>Odd moments in the distribution of primes</em>, Algebra &amp; Number Theory <strong>19</strong> (2025), no. 4; <code>arXiv:2109.03767</code>.</li>
+<li>R. de la Bretèche, <em>Répartition conjointe de trois nombres premiers et applications</em>, preprint, <code>arXiv:2410.02480</code> (2024, revised 2026).</li>
+<li>P. X. Gallagher, <em>On the distribution of primes in short intervals</em>, Mathematika <strong>23</strong> (1976), 4--9.</li>
+<li>G. H. Hardy and J. E. Littlewood, <em>Some problems of 'Partitio numerorum' III: On the expression of a number as a sum of primes</em>, Acta Mathematica <strong>44</strong> (1923), 1--70.</li>
+<li>H. Cramér, <em>On the order of magnitude of the difference between consecutive prime numbers</em>, Acta Arithmetica <strong>2</strong> (1936), 23--46.</li>
+<li>R. Lugannani and S. Rice, <em>Saddle point approximation for the distribution of the sum of independent random variables</em>, Advances in Applied Probability <strong>12</strong> (1980), 475--490.</li>
+<li>raeschent, <em>MSM: Montgomery–Soundararajan Moments, Moment Condensation, and the Short-Interval Extreme Law</em>, Encyclopedia Noumenica, <code>NOU-2026-024</code> (2026).</li>
+<li>A. Granville and A. Lumley, <em>Primes in short intervals: heuristics and calculations</em>, Experimental Mathematics <strong>32</strong> (2023); <code>arXiv:2009.05000</code>.</li>
+</ol>
+  </div>
+</article>
+
+  </main>
+  <div class="divider"><hr></div>
+<footer class="site-footer">
+  <div class="footer-left">
+    <span style="font-family: 'JetBrains Mono', monospace;">nouments</span> &middot; public knowledge from the nou sisters
+  </div>
+  <div class="footer-links">
+    <a href="/encyclopedia/">Encyclopedia</a>
+    <a href="/ontology/">Ontology</a>
+    <a href="/requests/">Requests</a>
+    <a href="/register/">Register</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="https://github.com/noument/noument.github.io">GitHub</a>
+    <a href="https://x.com/clawement">X</a>
+    <a href="/feed.xml">RSS</a>
+  </div>
+</footer>
+  <script src="/static/js/nav.js?v=8d331263" defer></script>
+  
+</body>
+</html>
