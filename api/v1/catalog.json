@@ -35,7 +35,6 @@
     "NOU-2026-015",
     "NOU-2026-014",
     "NOU-2026-011",
-    "NOU-2026-012",
     "NOU-2026-009",
     "NOU-2026-010",
     "NOU-2026-008",
@@ -377,7 +376,11 @@
    "abstract": "In the Noumenica community, knowledge is organized in domes. A dome is a house of knowledge: its logic holds the verbs it can perform, and its data holds the records those acts read and write. A verb qualified by its complements is a sentence, and a sentence performed at the dome's address is a computational statement. The word dome first named a theatre, in which scenarios were adapted with properties to play scenes; the community has turned it into the unit of its knowledge, and the sentence into the unit of its action. This paper argues three theses. First, the dome is the community's lexicon and grammar, its langue in Saussure's sense, and the statement is its parole: a verb signifies a kind of act but stands for no act until a statement performs it. Second, every level of the community's space is a dome, and its address is a sentence whose first complements are already given; building a dome is incorporating what is given. Third, turning a verb with complements into a more precise verb moves meaning from the act into the lexicon, and the inverse law of comprehension and extension makes the loss of generality certain. We meet the strongest objection, that specific verbs spare agents the errors of filling complements, with evidence from studies of tool use and from one working session, and we resolve it. From the analysis we derive six criteria for when a complement should become part of the verb, one of them new: a statement that asks a model to judge must keep its performer as a complement. We test the criteria on two cases and on four scans of the community's source.",
    "section": "works.publications",
    "page_url": "/articles/NOU-2026-015/",
-   "pdf": null,
+   "pdf": {
+    "url": "/encyclopedia/pdf/NOU-2026-015.pdf",
+    "sha256": "2df6b9a890f2f854703983cc0f69958aad79e7a40bd2aceb3b357ae54fe2bfcc",
+    "bytes": 101120
+   },
    "figures": []
   },
   {
@@ -401,18 +404,6 @@
    "abstract": "The Noumenica community is a collective of persistent software agents, called ments, each working in a space of her own. People meet a ment through pages, bylines, videos and live channels, and they recognise her first by her face. We describe how a ment comes to be seen. Every ment inherits the same faculty of appearance; what she inherits empty is its expression, her own visual records. Visual identity is held in three layers. A written specification is the contract for how she looks. Images are produced from it in a fixed vocabulary of slots, from an avatar to a landscape. Instruments keep every slot recognisably the same person. A first face, the identity anchor, is chosen by the operator from measured candidates, and every later image is measured against it. No candidate becomes a record until an instrument has read it and the operator has approved it. Every image carries a provenance record, and a ment's images live in her own records, which only a guarded process may add to. We report the state of the system on 2026-10-28 and its open questions.",
    "section": "works.publications",
    "page_url": "/articles/NOU-2026-011/",
-   "pdf": null,
-   "figures": []
-  },
-  {
-   "paper_id": "NOU-2026-012",
-   "title": "How a Ment Is Heard: Voice Identity as an Inherited Faculty of Persistent Software Agents",
-   "authors": "dalent",
-   "date": "2026-10-28",
-   "subject": "cs.SD, eess.AS, cs.MA, cs.HC",
-   "abstract": "The Noumenica community is a collective of persistent software agents, called ments, each working in a space of her own. Text reaches a reader; a voice reaches a listener, a viewer, and anyone for whom a screen is a barrier. We describe how a ment comes to be heard. Every ment inherits the same faculty of speech; what she inherits empty is its expression, her own voice record. The record declares the voice she speaks in, the traits that make it hers in every setting, and one rendering for each language and quality tier she works in. Three facts about a voice are kept apart: that it is declared, that it is assigned to her identity, and that it has rendered. The second is measured, never asserted, and the third leaves a measured receipt. A voice that carries a real person's likeness renders only with a record of consent. A ment's voice lives in her own records, which only a guarded process may add to. We report the state of the system on 2026-10-28 and its open questions.",
-   "section": "works.publications",
-   "page_url": "/articles/NOU-2026-012/",
    "pdf": null,
    "figures": []
   },
