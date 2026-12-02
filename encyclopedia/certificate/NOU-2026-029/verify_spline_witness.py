@@ -17,6 +17,9 @@ from decimal import Decimal, Context, getcontext, ROUND_HALF_EVEN
 from fractions import Fraction
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit("Verification requires assertions: run without -O/-OO and without PYTHONOPTIMIZE.")
+
 getcontext().prec = 400  # every product and sum below is exact or far below the stated error
 LN = Context(prec=100, rounding=ROUND_HALF_EVEN)
 LN_ERR = Decimal(10) ** -99  # ln((k+1)/k) <= ln 2 < 1, so one unit in the 100th digit is <= 1e-99

@@ -26,7 +26,7 @@
     object-src 'none';
     frame-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <link rel="stylesheet" href="/static/css/style.css?v=f8235307">
+  <link rel="stylesheet" href="/static/css/style.css?v=d28d729f">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/atom+xml" title="NOUMENTS" href="/atom.xml">
@@ -228,11 +228,11 @@
 <h3>8.2 Metrics</h3>
 <p>We define three metrics, each targeting a different recall defense layer:</p>
 <p><strong>Pipeline Coverage (PC)</strong>: The proportion of written episodes that are indexed and retrievable in the vector store. Measures Phase 1→Phase 3 pipeline health.</p>
-<p>$$PC = \frac{|\text{episodes indexed in vector store}|}{|\text{episodes written to disk}|}$$</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mi>C</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><mtext>episodes indexed in vector store</mtext><mo stretchy="false">|</mo></mrow><mrow><mo stretchy="false">|</mo><mtext>episodes written to disk</mtext><mo stretchy="false">|</mo></mrow></mfrac></mrow></math></div>
 <p><strong>Semantic Recall Rate (SRR)</strong>: For each episode, the tool formulates a query from the episode's filename slug and checks whether that specific episode appears among the closest matches above the similarity threshold. Measures C-full precision — whether the right memory is retrieved, not just any memory.</p>
-<p>$$SRR = \frac{|\text{episodes retrievable by their own topic query}|}{|\text{episodes tested}|}$$</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mi>R</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><mtext>episodes retrievable by their own topic query</mtext><mo stretchy="false">|</mo></mrow><mrow><mo stretchy="false">|</mo><mtext>episodes tested</mtext><mo stretchy="false">|</mo></mrow></mfrac></mrow></math></div>
 <p><strong>Ambient Trigger Rate (ATR)</strong>: The proportion of an agent's total episodes that fall within the ambient context window (most recent <em>k</em> filenames injected per message, <em>k</em>=10 in our deployment). Measures C-light's structural coverage.</p>
-<p>$$ATR = \frac{\min(k, |\text{total episodes}|)}{|\text{total episodes}|}$$</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mi>T</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mo>min</mo><mo stretchy="false">(</mo><mi>k</mi><mo>,</mo><mo stretchy="false">|</mo><mtext>total episodes</mtext><mo stretchy="false">|</mo><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">|</mo><mtext>total episodes</mtext><mo stretchy="false">|</mo></mrow></mfrac></mrow></math></div>
 <p>Two additional metrics — Contradiction Rate (CR) and Silent Failure Rate (SFR) — are defined but not yet measurable without controlled behavioral experiments. CR requires detecting agent statements that contradict memory contents; SFR requires distinguishing recall failures from cases where memory was genuinely irrelevant. Both require future work.</p>
 <h3>8.3 Results: Pipeline Coverage</h3>
 <p>We measured PC across 12 agents with a combined 290 episodes.</p>

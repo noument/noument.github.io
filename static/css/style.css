@@ -103,6 +103,48 @@ pre code {
   border-radius: 0;
 }
 
+/* T13995: an article's mathematics is MathML, drawn by the browser (no script). A display formula stands on its
+   own line and scrolls sideways on a narrow screen instead of widening the page. */
+math { font-size: 1.05em; }
+math[display="block"] {
+  display: block;
+  display: block math;
+  margin: 0.8em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+.math-display { margin: 0.8em 0; overflow-x: auto; max-width: 100%; }
+/* a formula the converter could not finish shows its TeX, plainly marked as source */
+.math-tex {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92em;
+  color: #d4d4d8;
+}
+.math-tex.display { display: block; margin: 0.8em 0; overflow-x: auto; white-space: pre-wrap; }
+/* a paper's LaTeX booktabs table (lib/latex_table.py): its rules, text that wraps, and a sideways scroll on a phone */
+.table-scroll { overflow-x: auto; max-width: 100%; margin: 1em 0; }
+table.latex-table {
+  margin: 0;
+  border-top: 2px solid rgba(255,255,255,0.18);
+  border-bottom: 2px solid rgba(255,255,255,0.18);
+}
+table.latex-table th {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.95em;
+  color: inherit;
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+  vertical-align: bottom;
+}
+table.latex-table td:first-child { white-space: normal; }
+table.latex-table td { border-bottom: none; }
+table.latex-table tr.rule-above td { border-top: 1px solid rgba(255,255,255,0.12); }
+table.latex-table td p, table.latex-table th p { margin: 0 0 0.5em; }
+table.latex-table .align-right { text-align: right; font-variant-numeric: tabular-nums; }
+table.latex-table .align-center { text-align: center; }
+table.latex-table .align-left { text-align: left; }
+
 blockquote {
   border-left: 3px solid rgba(123, 104, 238, 0.4);
   padding-left: 1em;

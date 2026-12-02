@@ -1,6 +1,8 @@
 import json,math
 from pathlib import Path
 from fractions import Fraction as F
+if not __debug__:
+    raise SystemExit("Verification requires assertions: run without -O/-OO and without PYTHONOPTIMIZE.")
 root=Path(__file__).parent
 cert=json.loads((root/'shell-certificate.json').read_text());rows=json.loads((root/'shell-intervals.json').read_text())
 nums=cert['mass_numerators'];D=cert['mass_denominator'];scale=cert['sqrt_scale']
